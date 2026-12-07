@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Sevens — Lucky Pixels</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/neon.css">
+</head>
+<body class="game-page">
+  <header class="site-header">
+    <a class="back-link" href="index.html">&larr; Lobby</a>
+    <a class="brand" href="index.html">Lucky<span>Pixels</span></a>
+    <div class="header-spacer"></div>
+    <div class="balance-pill">Credits: <strong data-balance>1,000</strong></div>
+    <button class="reset-btn" type="button" data-reset>Reset</button>
+  </header>
+
+  <main class="game-main">
+    <div class="machine-stage">
+      <div class="machine" id="machine"></div>
+    </div>
+
+    <div class="controls">
+      <div class="bet-row">
+        <span class="bet-label">Bet</span>
+        <button class="bet-btn" type="button" data-bet="10">10</button>
+        <button class="bet-btn" type="button" data-bet="25">25</button>
+        <button class="bet-btn" type="button" data-bet="50">50</button>
+        <button class="bet-btn" type="button" data-bet="100">100</button>
+      </div>
+      <button class="btn" type="button" id="spin-btn">SPIN</button>
+      <p class="result-line" id="result"></p>
+    </div>
+
+    <section class="paytable">
+      <h3>Neon Sevens paytable</h3>
+      <p class="pt-note">Three matching figures on the line pay your bet times the multiplier. Jackpots are rarer here, but the burst pays more.</p>
+      <div id="paytable-rows"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Play money only — credits have no cash value.</footer>
+
+  <script src="js/wallet.js"></script>
+  <script>
+    window.SLOT_CONFIG = {
+      title: 'Neon Sevens',
+      figures: [
+        { fig: 1, name: 'Burst',          mult: 30, weight: 4 },
+        { fig: 4, name: 'Diamond Ring',   mult: 15, weight: 9 },
+        { fig: 5, name: 'Turned Square',  mult: 8,  weight: 15 },
+        { fig: 2, name: 'Double Circle',  mult: 5,  weight: 30 },
+        { fig: 3, name: 'Rounded Square', mult: 3,  weight: 42 }
+      ]
+    };
+  </script>
+  <script src="js/slot.js"></script>
+</body>
+</html>

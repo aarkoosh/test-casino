@@ -1,1 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Pixels — Play-Money Casino</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Lucky<span>Pixels</span></a>
+    <div class="header-spacer"></div>
+    <div class="balance-pill">Credits: <strong data-balance>1,000</strong></div>
+    <button class="reset-btn" type="button" data-reset>Reset</button>
+  </header>
 
+  <main class="lobby-main">
+    <h1>Games</h1>
+    <p class="lobby-sub">Pick a machine. Everything runs on play credits — no real money anywhere.</p>
+
+    <div class="game-grid">
+      <a class="game-card" href="sunset.html">
+        <div class="card-preview sunset">
+          <span class="preview-shape round"></span>
+          <span class="preview-shape"></span>
+          <span class="preview-shape diamond"></span>
+        </div>
+        <div class="card-body">
+          <h2>Sunset Reels</h2>
+          <p>The classic sand-and-pink 3-reel machine. Line up three matching figures to win up to 25x your bet.</p>
+        </div>
+      </a>
+
+      <a class="game-card" href="neon.html">
+        <div class="card-preview neon">
+          <span class="preview-shape round"></span>
+          <span class="preview-shape"></span>
+          <span class="preview-shape diamond"></span>
+        </div>
+        <div class="card-body">
+          <h2>Neon Sevens</h2>
+          <p>The same reels dipped in neon. Rarer jackpots, bigger top prize — three bursts pay 30x.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">Play money only — credits have no cash value.</footer>
+
+  <script src="js/wallet.js"></script>
+</body>
+</html>

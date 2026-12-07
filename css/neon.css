@@ -1,0 +1,257 @@
+/* Neon Sevens cabinet — its own copy of the Sunset CSS Slots machine
+ * (codepen.io/pgalor/pen/KRyjPr) recolored in neon. Only neon.html loads
+ * this file, so either cabinet can change without touching the other. */
+
+:root {
+  --machine-width: 320px;
+  --slot-dimension: calc(var(--machine-width) / 3);
+
+  --inset-box-shadow: inset 0px 5px 8px 0px rgba(20, 220, 255, 0.12);
+  --inset-box-shadow-dark: inset 13px 13px 13px rgba(0, 0, 0, 0.55);
+
+  --border-xs: 3%;
+  --border-s: 8px;
+  --border-xl: 50%;
+  --border-irregular: 5px 5px 13px 5px;
+
+  --rgba-white: rgba(255, 255, 255, 1);
+  --rgba-slots-bg: linear-gradient(0deg, rgba(18, 18, 46, 1) 0%, rgba(34, 34, 74, 1) 50%, rgba(18, 18, 46, 1) 100%);
+  --rgba-slots-side: linear-gradient(0deg, rgba(34, 34, 74, 1) 0%, rgba(18, 18, 46, 1) 50%, rgba(34, 34, 74, 1) 100%);
+  --rgba-mix-cyan: linear-gradient(54deg, rgba(34, 229, 255, 1) 0%, rgba(24, 144, 255, 1) 100%);
+  --rgba-mix-magenta: linear-gradient(54deg, rgba(255, 47, 214, 1) 0%, rgba(173, 50, 255, 1) 100%);
+  --rgba-mix-button: linear-gradient(54deg, rgba(34, 229, 255, 1) 0%, rgba(255, 47, 214, 1) 100%);
+  --rgba-mix-bg: linear-gradient(54deg, rgba(7, 6, 26, 1) 0%, rgba(32, 10, 61, 1) 50%, rgba(61, 11, 84, 1) 100%);
+
+  --payline-color: rgba(34, 229, 255, 0.9);
+  --win-glow: rgba(34, 229, 255, 0.95);
+}
+
+/* page backdrop */
+body.game-page {
+  background: var(--rgba-mix-bg);
+  background-attachment: fixed;
+}
+
+/* ---------- cabinet ---------- */
+
+.machine-stage {
+  perspective: 600px;
+  display: flex;
+  justify-content: center;
+  padding: 26px 0 10px;
+}
+
+.machine {
+  transform: rotateX(13deg);
+}
+
+.wrapper {
+  width: var(--machine-width);
+  height: 220px;
+  background: var(--rgba-slots-bg);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--inset-box-shadow-dark), 0 0 24px rgba(255, 47, 214, 0.25);
+  border-radius: var(--border-xs);
+  outline: 1px solid rgba(34, 229, 255, 0.35);
+}
+
+.slot {
+  width: var(--slot-dimension);
+  height: 100%;
+  position: relative;
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.slot:first-of-type::before,
+.slot:last-of-type::before {
+  content: '';
+  width: 8px;
+  height: 100%;
+  left: -1px;
+  top: 0;
+  position: absolute;
+  background: var(--rgba-slots-side);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.slot:last-of-type::before {
+  left: auto;
+  right: -1px;
+}
+
+/* payline marker */
+.payline {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.payline::before,
+.payline::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+
+.payline::before {
+  left: 0;
+  border-left: 8px solid var(--payline-color);
+}
+
+.payline::after {
+  right: 0;
+  border-right: 8px solid var(--payline-color);
+}
+
+/* win flash */
+.wrapper.win {
+  animation: winFlash 700ms ease 3;
+}
+
+@keyframes winFlash {
+  0%, 100% { box-shadow: var(--inset-box-shadow-dark); filter: none; }
+  50% { box-shadow: var(--inset-box-shadow-dark), 0 0 38px 8px var(--win-glow); filter: brightness(1.35); }
+}
+
+/* ---------- figures: the same five shapes, neon colors ---------- */
+
+.figure {
+  height: var(--slot-dimension);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.figure::before,
+.figure::after {
+  content: '';
+  border-radius: var(--border-xs);
+  width: calc(var(--slot-dimension) * 0.5);
+  height: calc(var(--slot-dimension) * 0.5);
+  position: absolute;
+  box-shadow: var(--inset-box-shadow);
+}
+
+/* fig-1: pixel burst */
+.figure.fig-1::before,
+.figure.fig-1::after {
+  transform: translateX(-30px) translateY(-30px);
+}
+
+.figure.fig-1::before {
+  box-shadow: 20px 10px 0 #ffffff, 30px 10px 0 #ffffff, 40px 10px 0 #ffffff, 50px 10px 0 #ffffff, 50px 20px 0 #ffffff, 40px 30px 0 #ffffff, 30px 40px 0 #ffffff, 30px 50px 0 #ffffff;
+  height: 10px;
+  width: 10px;
+}
+
+.figure.fig-1::after {
+  box-shadow: 20px 10px 0 #22e5ff, 30px 10px 0 #3ec4ff, 40px 10px 0 #7a7bff, 50px 10px 0 #b44dff, 50px 20px 0 #e03bff, 40px 30px 0 #ff2fd6, 30px 40px 0 #ff4fa8, 30px 50px 0 #ff6f7a;
+  height: 10px;
+  width: 10px;
+}
+
+/* fig-2: double circle */
+.figure.fig-2::before,
+.figure.fig-2::after {
+  border-radius: var(--border-xl);
+}
+
+.figure.fig-2::before {
+  background: var(--rgba-mix-cyan);
+}
+
+.figure.fig-2::after {
+  transform: scale(0.67);
+  background: var(--rgba-mix-magenta);
+}
+
+/* fig-3: rounded square */
+.figure.fig-3::before {
+  border-radius: var(--border-s);
+  background: var(--rgba-mix-cyan);
+}
+
+.figure.fig-3::after {
+  border-radius: var(--border-s);
+  background: var(--rgba-mix-magenta);
+  transform: scale(0.67);
+}
+
+/* fig-4: diamond ring */
+.figure.fig-4::before {
+  transform-origin: center;
+  background: var(--rgba-mix-cyan);
+}
+
+.figure.fig-4::after {
+  transform: rotateZ(-45deg);
+  box-sizing: border-box;
+  background: var(--rgba-mix-button);
+  border: 8px solid;
+  border-color: #22e5ff #1890ff #ff2fd6 #ad32ff;
+  box-shadow: none;
+}
+
+/* fig-5: turned square */
+.figure.fig-5::before {
+  border-radius: var(--border-s);
+  background: var(--rgba-mix-cyan);
+  transform: rotateZ(45deg);
+}
+
+.figure.fig-5::after {
+  border-radius: var(--border-s);
+  background: var(--rgba-mix-magenta);
+  transform: scale(0.67) rotateZ(45deg);
+}
+
+/* ---------- spin button ---------- */
+
+.btn {
+  width: 120px;
+  height: 50px;
+  margin-top: 6px;
+  color: #0a0a1e;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--border-irregular);
+  background: var(--rgba-mix-button);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4), 0 0 18px rgba(34, 229, 255, 0.4);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 0 18px rgba(34, 229, 255, 0.4);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
